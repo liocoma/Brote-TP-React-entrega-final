@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export const ProductFormUI = ({
   product,
   errors,
@@ -10,6 +12,9 @@ export const ProductFormUI = ({
     <section>
       <form className="product-form" onSubmit={onSubmit}>
         <h2>Agregar nuevo producto</h2>
+        <Link className="product-form-back" to="/admin">
+          ← Volver al panel
+        </Link>
 
         <div>
           <label>Nombre:</label>

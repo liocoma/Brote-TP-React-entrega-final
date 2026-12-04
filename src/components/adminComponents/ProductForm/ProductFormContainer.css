@@ -16,6 +16,17 @@
   color: var(--text);
 }
 
+.product-form-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.product-form-back:hover {
+  text-decoration: underline;
+}
+
 .product-form > div {
   display: flex;
   flex-direction: column;
