@@ -10,6 +10,7 @@ export const ItemListContainer = () => {
 
   useEffect(() => {
     let active = true;
+    // Carga el catálogo al montar la página; active evita actualizar el estado si ya se desmontó.
     getProducts()
       .then((products) => {
         if (active) setResult({ products, error: null, loading: false });
@@ -23,6 +24,7 @@ export const ItemListContainer = () => {
   if (result.loading) return <p className="status-message">Preparando tu rincón verde… 🌱</p>;
   if (result.error) return <p className="status-message">{result.error}</p>;
 
+  // La categoría viene de la URL; sin categoría se muestran todos los productos.
   const filteredProducts = category
     ? result.products.filter((product) => product.category === category)
     : result.products;

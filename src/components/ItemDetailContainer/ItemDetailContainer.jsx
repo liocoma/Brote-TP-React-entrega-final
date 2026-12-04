@@ -9,6 +9,7 @@ export const ItemDetailContainer = () => {
 
   useEffect(() => {
     let active = true;
+    // Busca el producto indicado por la URL y evita actualizar el estado al salir de la página.
     getProductById(id)
       .then((item) => {
         if (!item) throw new Error("Producto no encontrado");

@@ -44,7 +44,7 @@ export const ProductFormContainer = () => {
     }
 
     try {
-      //subir la imagen
+      // Primero sube la imagen y obtiene su URL para guardarla junto con los datos del producto.
       const imageUrl = await uploadImage(file);
 
       //armar la estructura del producto

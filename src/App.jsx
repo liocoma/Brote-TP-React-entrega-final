@@ -16,7 +16,9 @@ function App() {
     <Routes>
       <Route element={<PublicLayout />}>
         <Route path="/" element={<ItemListContainer />} />
+        {/* La misma lista lee la categoría desde la URL y filtra el catálogo. */}
         <Route path="/category/:category" element={<ItemListContainer />} />
+        {/* El ID de la ruta permite consultar y mostrar un producto individual. */}
         <Route path="/product/:id" element={<ItemDetailContainer />} />
         <Route path="/cart" element={<CartView />} />
       </Route>

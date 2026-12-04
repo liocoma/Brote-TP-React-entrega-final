@@ -9,6 +9,7 @@ export const ItemList = ({ products }) => {
 
   return (
     <div className="products-container">
+      {/* Cada tarjeta enlaza al detalle usando el ID del producto. */}
       {products.map((product) => (
         <Link to={`/product/${product.id}`} key={product.id}>
           <Item {...product} />

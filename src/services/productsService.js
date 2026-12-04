@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, getDoc, getDocs } from "firebase/firestore";
+import { addDoc, collection, doc, getDoc, getDocs, query, where } from "firebase/firestore";
 import { db } from "../firebase/config";
 
 //Todas las funciones van a utilizar esta coleccion.
@@ -11,9 +11,7 @@ const productsRef = collection(db, "products");
 /* -------------------------------------------------------------------------- */
 export const getProducts = async () => {
   try {
-    //Esto no nos da el objeto de producto directo,
-    // sino un tipo especial de firestore. Seria como una "foto" de lo que hay
-    //al momento, mas otras cosas. Es un "QuerySnapshot"
+    // Firestore devuelve un snapshot; se transforma cada documento en producto y se conserva su ID.
     const snapshot = await getDocs(productsRef);
 
     const productsFormat = snapshot.docs.map((doc) => {
@@ -36,7 +34,7 @@ export const getProductById = async (id) => {
     // Creamos la referencia al documento
     const productRef = doc(productsRef, id);
 
-    // Traemos el documento:
+    // Consulta el documento puntual para mostrar la página de detalle.
     const snapshot = await getDoc(productRef);
 
     // Verificamos si existe
@@ -85,10 +83,10 @@ export const getByCategory = async (category) => {
 /* -------------------------------------------------------------------------- */
 export const createProduct = async (productData) => {
   try {
-    //Tan facil como usar la funcion addDoc y pasarle la coleccion y el doc a agregar
+    //usar la funcion addDoc y pasarle la coleccion y el doc a agregar
     const docRef = await addDoc(productsRef, productData);
 
-    return docRef.id; // opcional, por si quieren usar el id para algo
+    return docRef.id;
   } catch (error) {
     console.error("Error al crear producto:", error);
     throw error;

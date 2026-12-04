@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import "./Login.css";
 import { useState } from "react";
@@ -59,6 +59,9 @@ export const Login = () => {
       <button className="btn bg-primary" type="submit">
         Ingresar
       </button>
+      <Link className="login-store-link" to="/">
+        Volver a la tienda
+      </Link>
     </form>
   );
 };
